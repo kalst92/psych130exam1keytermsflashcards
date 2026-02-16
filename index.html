@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSY 130 · Chapters 1–3 Key Terms</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0f13;
+    --surface: #16181f;
+    --surface2: #1e2029;
+    --border: rgba(255,255,255,0.07);
+    --accent: #e8c97d;
+    --accent2: #7db8e8;
+    --accent3: #a67de8;
+    --text: #e8e4dc;
+    --muted: #7a7d8a;
+    --ch1: #e87d7d;
+    --ch2: #7de8b8;
+    --ch3: #7db8e8;
+    --card-w: 680px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 20%, rgba(126,91,180,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 80%, rgba(125,184,232,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 60px 24px 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .course-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    background: rgba(232,201,125,0.1);
+    border: 1px solid rgba(232,201,125,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 32px;
+    letter-spacing: 0.01em;
+  }
+
+  /* Stats bar */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  /* Controls */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(14,15,19,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .filter-btn {
+    padding: 7px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .filter-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+  .filter-btn.active { color: var(--bg); font-weight: 500; }
+  .filter-btn.active[data-filter="all"] { background: var(--accent); border-color: var(--accent); }
+  .filter-btn.active[data-filter="ch1"] { background: var(--ch1); border-color: var(--ch1); }
+  .filter-btn.active[data-filter="ch2"] { background: var(--ch2); border-color: var(--ch2); color: #0e0f13; }
+  .filter-btn.active[data-filter="ch3"] { background: var(--ch3); border-color: var(--ch3); }
+
+  .search-wrap {
+    position: relative;
+  }
+  .search-wrap input {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    padding: 7px 14px 7px 34px;
+    border-radius: 20px;
+    outline: none;
+    width: 200px;
+    transition: border-color 0.2s, width 0.2s;
+  }
+  .search-wrap input:focus { border-color: rgba(255,255,255,0.25); width: 240px; }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+
+  .shuffle-btn {
+    padding: 7px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .shuffle-btn:hover { border-color: rgba(255,255,255,0.2); color: var(--text); }
+
+  /* Card count */
+  .card-count {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    padding: 7px 14px;
+  }
+
+  /* Card grid */
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  .chapter-section { margin-bottom: 56px; }
+
+  .chapter-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .chapter-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .ch1 .chapter-dot { background: var(--ch1); box-shadow: 0 0 12px var(--ch1); }
+  .ch2 .chapter-dot { background: var(--ch2); box-shadow: 0 0 12px var(--ch2); }
+  .ch3 .chapter-dot { background: var(--ch3); box-shadow: 0 0 12px var(--ch3); }
+
+  .chapter-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+  }
+  .chapter-count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: auto;
+    letter-spacing: 0.05em;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  /* Flashcard */
+  .card-wrapper {
+    perspective: 1000px;
+  }
+  .card-wrapper.hidden { display: none; }
+
+  .card {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .card.flipped { transform: rotateY(180deg); }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 20px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .card:hover .card-front { border-color: rgba(255,255,255,0.12); }
+
+  .card-front {
+    background: var(--surface);
+    justify-content: space-between;
+  }
+
+  .card-back {
+    background: var(--surface2);
+    transform: rotateY(180deg);
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .card-chapter-tag {
+    display: inline-block;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 10px;
+    align-self: flex-start;
+    margin-bottom: 12px;
+  }
+  .ch1 .card-chapter-tag { background: rgba(232,125,125,0.15); color: var(--ch1); }
+  .ch2 .card-chapter-tag { background: rgba(125,232,184,0.15); color: var(--ch2); }
+  .ch3 .card-chapter-tag { background: rgba(125,184,232,0.15); color: var(--ch3); }
+
+  .card-term {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--text);
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .card-hint {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    align-self: flex-end;
+  }
+
+  .card-def {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: rgba(232,228,220,0.88);
+    overflow-y: auto;
+    max-height: 140px;
+  }
+  .card-def::-webkit-scrollbar { width: 3px; }
+  .card-def::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* Accent line on front */
+  .card-front::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 30%; bottom: 30%;
+    width: 2px;
+    border-radius: 1px;
+    opacity: 0.5;
+  }
+  .ch1 .card-front::after { background: var(--ch1); }
+  .ch2 .card-front::after { background: var(--ch2); }
+  .ch3 .card-front::after { background: var(--ch3); }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    display: none;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 30px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    letter-spacing: 0.05em;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card-wrapper { animation: fadeUp 0.4s ease both; }
+
+  @media (max-width: 600px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .controls { gap: 6px; }
+    .search-wrap input { width: 160px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="course-tag">PSY 130 · Clinical Psychology</div>
+  <h1>Chapters 1–3 <em>Key Terms</em></h1>
+  <p class="subtitle">Tap any card to reveal the definition · Exam 2/19</p>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">92</div><div class="stat-label">Total Terms</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Chapters</div></div>
+    <div class="stat"><div class="stat-num" id="mastered-count">0</div><div class="stat-label">Viewed</div></div>
+  </div>
+</header>
+
+<div class="controls">
+  <button class="filter-btn active" data-filter="all">All (92)</button>
+  <button class="filter-btn" data-filter="ch1">Ch 1 · History (30)</button>
+  <button class="filter-btn" data-filter="ch2">Ch 2 · Genetics & Neuro (49)</button>
+  <button class="filter-btn" data-filter="ch3">Ch 3 · Assessment (57)</button>
+  <div class="search-wrap">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search" placeholder="Search terms…" autocomplete="off">
+  </div>
+  <button class="shuffle-btn" onclick="shuffleCards()">⇄ Shuffle</button>
+  <div class="card-count" id="card-count">92 cards</div>
+</div>
+
+<main id="main">
+
+  <!-- CHAPTER 1 -->
+  <section class="chapter-section ch1" id="section-ch1">
+    <div class="chapter-header">
+      <div class="chapter-dot"></div>
+      <h2 class="chapter-title">Chapter 1 — History & Foundational Models</h2>
+      <span class="chapter-count">30 terms</span>
+    </div>
+    <div class="cards-grid" id="grid-ch1"></div>
+  </section>
+
+  <!-- CHAPTER 2 -->
+  <section class="chapter-section ch2" id="section-ch2">
+    <div class="chapter-header">
+      <div class="chapter-dot"></div>
+      <h2 class="chapter-title">Chapter 2 — Genetics, Neuroscience & CBT</h2>
+      <span class="chapter-count">49 terms</span>
+    </div>
+    <div class="cards-grid" id="grid-ch2"></div>
+  </section>
+
+  <!-- CHAPTER 3 -->
+  <section class="chapter-section ch3" id="section-ch3">
+    <div class="chapter-header">
+      <div class="chapter-dot"></div>
+      <h2 class="chapter-title">Chapter 3 — Assessment, Diagnosis & Research Methods</h2>
+      <span class="chapter-count">57 terms</span>
+    </div>
+    <div class="cards-grid" id="grid-ch3"></div>
+  </section>
+
+  <div class="no-results" id="no-results">No terms found. Try a different search.</div>
+</main>
+
+<footer>PSY 130 · UC Berkeley · Study Guide · Chapters 1–3</footer>
+
+<script>
+const data = {
+  ch1: [
+    { term: "Asylums", def: "Institutions for the care of the mentally ill, originating in the 15th century (e.g., Bethlehem Hospital, London, 1247). Early treatment was often nonexistent, degrading, or harmful; conditions did not improve until humanitarian reforms in the 18th century." },
+    { term: "Behaviorism", def: "A school of thought that focuses on observable behavior rather than consciousness or mental functioning. Emerged as a reaction against psychoanalysis; emphasizes that behavior develops through classical conditioning, operant conditioning, and modeling." },
+    { term: "Classical conditioning", def: "A form of learning in which a neutral stimulus (CS) is repeatedly paired with an unconditioned stimulus (UCS) until the neutral stimulus alone elicits the response (CR). Discovered by Pavlov; used clinically to explain phobia development and as the basis of exposure therapy." },
+    { term: "Clinical psychologists", def: "Mental health professionals with doctoral training (PhD or PsyD) emphasizing research, psychological assessment, and psychotherapy. They do not typically prescribe medication (in most states) but focus heavily on evidence-based psychological treatments." },
+    { term: "Conditioned response (CR)", def: "The learned response that is elicited by the conditioned stimulus (CS) after repeated pairing with the unconditioned stimulus. Example: salivation in response to the bell alone after conditioning." },
+    { term: "Conditioned stimulus (CS)", def: "A previously neutral stimulus that, after repeated pairing with the unconditioned stimulus (UCS), comes to elicit a conditioned response (CR). Example: the bell in Pavlov's experiment." },
+    { term: "Counseling psychologists", def: "Mental health professionals with doctoral training similar to clinical psychologists, but traditionally more focused on normal developmental issues, adjustment problems, and less severe psychopathology. Training also includes research and psychotherapy." },
+    { term: "Defense mechanism", def: "In Freudian theory, an unconscious mental process that protects the ego from anxiety by distorting or blocking awareness of unacceptable thoughts, feelings, or impulses. Examples include repression, projection, and rationalization." },
+    { term: "Ego", def: "In Freud's structural model of the mind, the rational, reality-based component that mediates between the demands of the id, the superego, and external reality. Operates on the reality principle and manages conflict through defense mechanisms." },
+    { term: "Electroconvulsive therapy (ECT)", def: "A biological treatment in which a brief electrical current is passed through the brain to induce a seizure. Used primarily for severe, treatment-resistant depression; modern ECT involves anesthesia and is much safer than historical versions." },
+    { term: "Exorcism", def: "A supernatural-based treatment in which rituals or prayers are performed to drive out demons or evil spirits believed to be causing a person's mental disorder. Reflects early demonological explanations for psychopathology." },
+    { term: "Extinction", def: "In classical conditioning, the gradual decrease and disappearance of the conditioned response (CR) when the conditioned stimulus (CS) is repeatedly presented without the unconditioned stimulus (UCS). Basis for exposure therapy for anxiety." },
+    { term: "Id", def: "In Freud's structural model, the most primitive component of the mind; operates entirely on the pleasure principle, seeking immediate gratification of instinctual drives (sex and aggression) without regard for reality or morality." },
+    { term: "Law of effect", def: "Thorndike's principle that behaviors followed by satisfying outcomes tend to be repeated (strengthened), while behaviors followed by unsatisfying outcomes tend not to be repeated (weakened). The foundation for operant conditioning." },
+    { term: "Modeling", def: "A form of learning (also called observational learning or vicarious learning) in which a person acquires new behaviors by watching others. Bandura demonstrated that behavior can be learned even without direct reinforcement; used therapeutically to teach adaptive behaviors." },
+    { term: "Moral treatment", def: "A 19th-century humanitarian approach to mental illness pioneered by Pinel and Tuke. Emphasized treating patients with respect and dignity in small, private institutions where they engaged in purposeful, calming activities and talked with attendants." },
+    { term: "Negative reinforcement", def: "A form of operant conditioning in which a behavior is strengthened by the removal of an aversive stimulus following the behavior. Example: taking an aspirin (behavior) removes a headache (aversive stimulus), increasing future aspirin-taking. Not the same as punishment." },
+    { term: "Operant conditioning", def: "A form of learning in which behavior is shaped by its consequences (reinforcement or punishment). Developed by Skinner based on Thorndike's Law of Effect; uses positive reinforcement, negative reinforcement, and punishment to modify behavior." },
+    { term: "Positive reinforcement", def: "A form of operant conditioning in which a behavior is strengthened by the presentation of a rewarding stimulus following the behavior. Example: praising a child for completing homework increases the likelihood of homework completion." },
+    { term: "Psychiatric nurse", def: "A mental health professional with nursing training (RN or advanced practice) who specializes in psychiatric care. May provide therapy, medication management, and supportive care; training is generally shorter and more clinically focused than psychiatrists or psychologists." },
+    { term: "Psychiatrists", def: "Medical doctors (MD or DO) who have completed psychiatric residency training. They are qualified to prescribe psychiatric medications and may also provide psychotherapy. Have the broadest medical training of any mental health profession." },
+    { term: "Psychological disorders", def: "Patterns of behavioral, psychological, or biological dysfunction that are associated with personal distress, disability, or dysfunction in psychological, developmental, or neurological processes. The DSM requires distress and/or dysfunction to meet criteria." },
+    { term: "Psychopathology", def: "The scientific study of psychological disorders, including their description, causes, and treatment. The field integrates biological, psychological, and social perspectives to understand mental illness." },
+    { term: "Psychotherapy", def: "A psychological treatment in which a trained therapist uses verbal and interpersonal techniques to help a person understand and change their thoughts, emotions, and behaviors. Includes CBT, psychodynamic therapy, IPT, DBT, and many other evidence-based approaches." },
+    { term: "Social workers", def: "Mental health professionals (typically with an MSW or DSW) who provide counseling, case management, and advocacy. Training focuses on social and environmental factors; they are often the most numerous mental health providers in community settings." },
+    { term: "Stigma", def: "Negative attitudes, stereotypes, and discrimination directed at people with psychological disorders. Stigma is a major barrier to treatment-seeking and remains one of the most significant challenges in the field; it can be self-directed or socially imposed." },
+    { term: "Superego", def: "In Freud's structural model, the moral component of the mind that has internalized the standards and values of parents and society. Acts as an internal judge, generating guilt and shame when the person violates moral standards." },
+    { term: "Unconditioned response (UCR)", def: "In classical conditioning, the natural, unlearned response that is elicited by the unconditioned stimulus (UCS) without any prior training. Example: salivation in response to meat powder before conditioning." },
+    { term: "Unconditioned stimulus (UCS)", def: "In classical conditioning, a stimulus that naturally and automatically elicits an unconditioned response (UCR) without prior learning. Example: meat powder that causes a dog to salivate." },
+    { term: "Unconscious", def: "In psychoanalytic theory, the part of the mind containing thoughts, wishes, feelings, and memories that are outside of conscious awareness, yet influence behavior. Modern cognitive neuroscience confirms that many mental processes occur outside awareness." }
+  ],
+  ch2: [
+    { term: "Alleles", def: "Different forms of the same gene that occupy the same location (locus) on a chromosome pair. Variation in alleles underlies genetic polymorphisms and contributes to individual differences in traits and disorder risk." },
+    { term: "Amygdala", def: "A subcortical brain structure involved in detecting emotionally salient stimuli and fear learning. Receives sensory input and determines what is important, sending information to higher brain regions. Implicated in anxiety disorders and emotional dysregulation." },
+    { term: "Anterior cingulate", def: "A subcortical brain region involved in error monitoring, attention, and conflict detection. Helps the brain catch and focus on errors or inconsistencies; implicated in OCD, depression, and other disorders." },
+    { term: "Autonomic nervous system (ANS)", def: "The division of the peripheral nervous system that controls involuntary bodily functions (heart rate, breathing, digestion). Divided into the sympathetic (fight-or-flight) and parasympathetic (rest-and-digest) branches." },
+    { term: "Behavior genetics", def: "A field that uses twin, adoption, and family studies to estimate the heritability of psychological disorders and understand the relative contributions of genes and environment. Provides heritability estimates but does not identify specific genes." },
+    { term: "Behavioral activation (BA)", def: "A behavioral therapy for depression in which the therapist helps patients identify and engage in activities that provide positive reinforcement and a sense of accomplishment, counteracting the withdrawal and inactivity that maintain depression." },
+    { term: "Brain networks", def: "Interconnected groups of brain regions that work together to support specific functions (e.g., the default mode network, salience network). Disruptions in connectivity between brain networks are implicated in many psychological disorders." },
+    { term: "Cognition", def: "Mental processes including attention, perception, memory, language, and reasoning. Cognitive science examines how these processes influence behavior; distorted cognitions are central to CBT's model of psychological disorders." },
+    { term: "Cognitive behavior therapy (CBT)", def: "A family of evidence-based psychotherapies that combine cognitive restructuring (changing maladaptive thoughts) with behavioral techniques (e.g., exposure, behavioral activation). The most widely researched and empirically supported psychological treatment." },
+    { term: "Cognitive restructuring", def: "A CBT technique in which the therapist helps the patient identify, evaluate, and challenge maladaptive or distorted thoughts (cognitive distortions) and replace them with more balanced, realistic alternatives." },
+    { term: "Copy number variations (CNVs)", def: "Structural differences between people in the number of copies of a DNA segment (addition or deletion of nucleotides within an allele). CNVs have been linked to multiple psychological disorders, including schizophrenia and autism spectrum disorder." },
+    { term: "Cytokines", def: "Signaling proteins released by immune cells in response to infection or stress. Pro-inflammatory cytokines initiate bodily responses such as fatigue and inflammation and have been linked to depression and other psychological disorders." },
+    { term: "Dopamine", def: "A neurotransmitter heavily involved in reward processing, motivation, and movement. Dysfunction of the dopamine system is implicated in psychosis, mania, ADHD, and addiction. Most antipsychotic medications work by blocking dopamine receptors." },
+    { term: "Emotions", def: "Complex psychological states involving subjective experience, physiological arousal, and behavioral expression. Emotion plays a central role in many psychological disorders; distinguished from mood (more prolonged and less intense)." },
+    { term: "Epigenetics", def: "The study of how environmental factors influence gene expression (turning genes on or off) without changing the underlying DNA sequence. Explains how early experiences such as trauma can have lasting biological effects." },
+    { term: "Exposure", def: "A behavioral therapy technique based on classical conditioning in which the patient is systematically and repeatedly confronted with a feared stimulus without any actual harm occurring, until the anxiety response extinguishes. Foundation of treatment for phobias and anxiety." },
+    { term: "GABA", def: "Gamma-aminobutyric acid; the primary inhibitory neurotransmitter in the central nervous system. Low GABA activity is associated with anxiety disorders. Benzodiazepines (anti-anxiety medications) work by enhancing GABA activity." },
+    { term: "Gene–environment interaction", def: "The phenomenon in which the effect of genetic factors on a trait depends on environmental context, and vice versa. Example: individuals with certain gene variants may be especially vulnerable to developing depression only when exposed to stressful life events." },
+    { term: "Gene expression", def: "The process by which information in a gene is used to make a functional product (RNA or protein). Genes can be 'turned on or off' in response to environmental influences (epigenetics), affecting behavior and disorder risk." },
+    { term: "GWAS", def: "Genome-Wide Association Studies; large-scale studies that survey millions of SNPs across entire genomes of many participants to identify genetic variants associated with psychological disorders. Revealed that most disorders are highly polygenic." },
+    { term: "Genotype", def: "An individual's complete genetic makeup, consisting of all their inherited DNA sequences. The genotype cannot be directly observed; it interacts with the environment to produce the phenotype." },
+    { term: "Gray matter", def: "Brain tissue primarily composed of neuronal cell bodies, dendrites, and synapses. Gray matter is responsible for information processing and is involved in functions such as memory, emotion, speech, and sensory perception. Reduced gray matter is found in several disorders." },
+    { term: "Heritability", def: "A statistical estimate of the proportion of variance in a trait within a population that can be attributed to genetic factors. Heritability is a population-level statistic, NOT a measure of how much an individual's disorder is 'due to' genes." },
+    { term: "Hippocampus", def: "A subcortical brain structure essential for the formation, consolidation, and retrieval of memories, and for placing memories in spatial and temporal context. Implicated in PTSD, depression, and anxiety; chronic stress can reduce hippocampal volume." },
+    { term: "Hypothalamus", def: "A subcortical brain structure that regulates basic motivational drives (eating, sleeping, sex) and the stress response via the HPA axis. Controls the release of hormones including cortisol and is involved in coordinating the body's response to stress." },
+    { term: "IPT", def: "Interpersonal therapy; a time-limited, evidence-based psychotherapy focusing on improving the quality of the patient's interpersonal relationships and communication. Originally developed for depression; addresses grief, role transitions, interpersonal disputes, and social isolation." },
+    { term: "Molecular genetics", def: "The study of the specific DNA sequences (including SNPs and CNVs) and gene functions that may be involved in psychological disorders. Unlike behavior genetics, molecular genetics seeks to identify the actual genes underlying heritability estimates." },
+    { term: "Neuron", def: "The basic cellular unit of the nervous system; a specialized cell that transmits information through electrical (action potentials) and chemical (neurotransmitter) signals. The nervous system contains billions of neurons connected via synapses." },
+    { term: "Neurotransmitters", def: "Chemical messengers released by neurons into the synapse to communicate with adjacent neurons. Key NTs in psychopathology include dopamine, serotonin, norepinephrine, and GABA. Disorders reflect not simply high or low NT levels but dysfunction in the overall system." },
+    { term: "Nonshared environment", def: "Environmental influences that are unique to an individual and not shared with siblings raised in the same household. These explain why genetically similar people raised together can differ in traits and disorders; examples include unique peer groups and individual experiences." },
+    { term: "Norepinephrine", def: "A neurotransmitter (also a hormone in the HPA axis) that activates the sympathetic nervous system; involved in the fight-or-flight response. Implicated in anxiety disorders; also known as noradrenaline. SSRIs, SNRIs, and some other medications target norepinephrine." },
+    { term: "Parasympathetic NS", def: "The 'rest and digest' division of the autonomic nervous system; decreases heart rate, promotes digestion, and conserves energy. Counteracts the sympathetic nervous system's arousal; important in recovery from stress." },
+    { term: "Phenotype", def: "The observable characteristics of an individual (behavioral, physical, or physiological) that result from the interaction of their genotype and environment. Unlike the genotype, the phenotype can be directly observed and measured." },
+    { term: "Polygenic", def: "Referring to a trait or disorder that is influenced by many genes, each contributing a small effect. Most psychological disorders (depression, schizophrenia, ADHD) are polygenic, not caused by a single gene." },
+    { term: "Polygenic risk score", def: "A score computed by summing the effects of many SNPs across the genome, each weighted by its association with a disorder. Used as a measure of an individual's overall genetic liability for a polygenic condition." },
+    { term: "Polymorphism", def: "A variation in a DNA sequence that occurs in a population. Polymorphisms include SNPs (single nucleotide differences) and CNVs (copy number variations). Different alleles of a gene are a form of polymorphism." },
+    { term: "Prefrontal cortex", def: "The anterior portion of the frontal lobe; responsible for higher executive functions including decision-making, planning, impulse control, and working memory. Reduced prefrontal activity is implicated in depression, ADHD, schizophrenia, and substance use disorders." },
+    { term: "Pruning", def: "The developmental process of eliminating excess synaptic connections to increase the efficiency of neural transmission. Aberrant pruning (too much or too little) during adolescence has been implicated in the development of schizophrenia." },
+    { term: "Reuptake", def: "The process by which neurotransmitters that were released into the synapse are taken back up into the presynaptic neuron's axon terminals for recycling. SSRIs work by blocking serotonin reuptake, increasing serotonin availability in the synapse." },
+    { term: "Schema", def: "A cognitive framework or mental structure that organizes and interprets information. In CBT, maladaptive schemas (e.g., 'I am worthless') are seen as core cognitive structures underlying depression and other disorders." },
+    { term: "Serotonin", def: "A neurotransmitter involved in mood regulation, appetite, sleep, and impulse control. Implicated in depression, anxiety, OCD, and eating disorders. SSRIs (selective serotonin reuptake inhibitors) are first-line pharmacological treatments for many of these conditions." },
+    { term: "Shared environment", def: "Environmental influences that are shared by siblings raised in the same household (e.g., parenting style, socioeconomic status, neighborhood). Contributes to trait similarities between family members." },
+    { term: "SNP", def: "Single nucleotide polymorphism (pronounced 'snip'); a difference between individuals in a single nucleotide (A, T, G, or C) in the DNA sequence of a gene. SNPs are the most common form of genetic variation; GWAS studies identify SNPs associated with disorders." },
+    { term: "Stress", def: "A negative emotional experience accompanied by predictable physiological, cognitive, and behavioral changes in response to perceived demands exceeding available resources. Stress activates the HPA axis and sympathetic nervous system; chronic stress is a risk factor for many disorders." },
+    { term: "Sympathetic NS", def: "The 'fight-or-flight' division of the autonomic nervous system that increases heart rate, dilates pupils, and mobilizes energy in response to perceived threat. Activated by norepinephrine; associated with anxiety and panic responses." },
+    { term: "Synapse", def: "The microscopic gap between two neurons across which neurotransmitters travel to communicate signals from the presynaptic to the postsynaptic neuron. Synaptic function is the primary target of most psychiatric medications." },
+    { term: "Time-out", def: "A behavioral technique derived from operant conditioning in which a person is removed from a positively reinforcing environment for a period of time following a problem behavior. The absence of positive reinforcement extinguishes the undesirable behavior." },
+    { term: "Ventricles", def: "Fluid-filled cavities in the brain that contain cerebrospinal fluid. Enlarged ventricles (indicating less brain tissue) have been found in individuals with schizophrenia, suggesting structural brain differences." },
+    { term: "White matter", def: "Brain tissue primarily composed of myelinated axon tracts that connect different brain regions. The myelin sheath is white in color. White matter tracts are essential for communication across brain regions; disruptions are implicated in many disorders." }
+  ],
+  ch3: [
+    { term: "Ataque de nervios", def: "A cultural concept of distress found in Latino cultures characterized by intense emotional upset (screaming, crying, trembling, aggression) often triggered by a stressful event. Overlaps with panic disorder and dissociative episodes but includes culturally specific features." },
+    { term: "Big Five Inventory-2 (BFI-2)", def: "A self-report personality assessment measuring the five broad dimensions of personality: Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism (OCEAN). Updated version of the BFI; used in research and clinical assessment." },
+    { term: "BOLD", def: "Blood Oxygenation Level-Dependent signal; the measure of neural activity used in fMRI. When neurons are active, blood flow increases to that area, changing the ratio of oxygenated to deoxygenated hemoglobin, which produces a detectable signal." },
+    { term: "Clinical interview", def: "A structured or semi-structured conversation between a clinician and patient used to gather information about symptoms, history, stress, and functioning. The most widely used assessment tool; may be structured (SCID) for improved reliability or unstructured for flexibility." },
+    { term: "Comorbidity", def: "The co-occurrence of two or more psychological disorders in the same individual. Extremely common in psychopathology (e.g., depression and anxiety often co-occur); one major criticism of the DSM is that it generates excessive comorbidity due to overlapping symptoms." },
+    { term: "Control group", def: "In an experiment, the group of participants who do not receive the treatment or independent variable being studied. Their data are compared to the experimental group to isolate the effect of the treatment; may receive a placebo or treatment as usual." },
+    { term: "Correlation", def: "A statistical relationship between two variables; when one changes, the other tends to change in a predictable way. Does NOT indicate causation. The direction (positive/negative) and strength (0–1) are described by the correlation coefficient." },
+    { term: "Correlation coefficient", def: "A statistical value (ranging from -1.0 to +1.0) that describes the direction and strength of the relationship between two variables. A value near ±1.0 indicates a strong relationship; near 0 indicates no relationship." },
+    { term: "Correlational method", def: "A research design that measures the relationship between two or more variables without manipulating them. Allows prediction but not causal conclusions due to the third-variable problem and directionality issues." },
+    { term: "Cross-sectional design", def: "A research design in which different individuals at different ages or stages are measured at a single point in time. Efficient and inexpensive, but cannot track changes within individuals over time (unlike longitudinal designs)." },
+    { term: "Cultural concepts of distress", def: "Syndromes and ways of expressing suffering that are specific to particular cultural groups. The DSM-5-TR appendix includes nine such concepts. Examples: ataque de nervios (Latino cultures), khyâl cap (Cambodian), hikikomori (Japanese), taijin kyofusho (Japanese)." },
+    { term: "Dependent variable", def: "In an experiment, the outcome variable that is measured to assess the effect of the independent variable (treatment). Example: in a drug trial, the dependent variable might be depression scores after treatment." },
+    { term: "Diagnosis", def: "The process of determining whether a person's pattern of symptoms meets the criteria for a specific psychological disorder as defined by a diagnostic system (e.g., DSM-5-TR). Provides a foundation for treatment planning and communication among clinicians." },
+    { term: "Dissemination", def: "The process of distributing empirically supported treatments (ESTs) to practitioners in real-world clinical settings. Bridging the gap between efficacy research (RCTs) and effectiveness in practice is a major challenge in clinical psychology." },
+    { term: "Double-blind procedure", def: "An experimental design in which neither the participants nor the researchers who interact with them know who is receiving the active treatment versus the placebo. Prevents expectation biases from influencing outcomes; essential for valid treatment trials." },
+    { term: "DSM-5-TR", def: "Diagnostic and Statistical Manual of Mental Disorders, 5th Edition, Text Revision; published by the American Psychiatric Association in 2022. The dominant diagnostic system used in the United States; provides specific criteria, prevalence data, and cultural information for each disorder." },
+    { term: "Effectiveness", def: "How well a treatment works in real-world clinical settings with typical patients, diverse therapists, and less controlled conditions. Contrasts with efficacy (performance in controlled RCTs). A treatment can have high efficacy but lower effectiveness." },
+    { term: "Efficacy", def: "How well a treatment works under ideal, tightly controlled conditions in a randomized controlled trial (RCT). High internal validity but may not generalize to real-world practice (see: effectiveness and external validity)." },
+    { term: "ESTs", def: "Empirically Supported Treatments; psychological treatments that have demonstrated efficacy in well-designed RCTs. The APA Division 12 maintains a list of ESTs. Cognitive-behavioral therapies are among the most extensively supported." },
+    { term: "Epidemiology", def: "The scientific study of the distribution and determinants of disorders in populations. Key measures include prevalence (proportion currently affected), incidence (new cases over a time period), and risk factors." },
+    { term: "Experiment", def: "A research method in which the researcher randomly assigns participants to conditions and manipulates the independent variable to determine its causal effect on the dependent variable. The only method that can establish causality." },
+    { term: "Experimental effect", def: "The difference in outcomes between the experimental group and the control group; indicates that the independent variable (treatment) caused a change in the dependent variable. Statistical significance helps determine whether the effect is real vs. due to chance." },
+    { term: "External validity", def: "The extent to which findings from a study can be generalized to other populations, settings, and conditions beyond those studied. High external validity means results apply broadly; RCTs often sacrifice external validity for internal validity." },
+    { term: "Externalizing disorders", def: "A broad category of disorders involving behavioral problems directed outward, such as aggression, impulsivity, rule-breaking, and substance use. Includes ADHD, conduct disorder, and antisocial personality disorder. Contrasted with internalizing disorders." },
+    { term: "fMRI", def: "Functional magnetic resonance imaging; a neuroimaging technique that measures BOLD signal to map brain activity during tasks. Excellent spatial resolution; used to study neural correlates of disorders and treatment. Does not involve radiation." },
+    { term: "Hikikomori", def: "A Japanese cultural concept of distress characterized by extreme social withdrawal and reclusion, often for six months or more. Many individuals with hikikomori do not meet criteria for another DSM disorder; it captures a culturally specific pattern of distress." },
+    { term: "HiTOP model", def: "Hierarchical Taxonomy of Psychopathology; a dimensional, data-driven alternative to DSM that organizes psychopathology based on empirical patterns of symptom overlap. Addresses high comorbidity by grouping related disorders into broader spectra (e.g., internalizing, externalizing)." },
+    { term: "Incidence", def: "The number of new cases of a disorder that develop in a population during a specific time period (e.g., per year). Incidence rates help identify risk factors. Contrasted with prevalence, which counts all existing cases." },
+    { term: "Independent variable", def: "In an experiment, the variable that is deliberately manipulated by the researcher to examine its effect on the dependent variable. In a treatment study, the independent variable is usually the type of treatment received." },
+    { term: "Intelligence test", def: "A standardized assessment designed to measure cognitive abilities and predict academic performance. The Wechsler scales (WAIS, WISC) are most commonly used in clinical settings; provide an IQ score and subscale profiles." },
+    { term: "Internal validity", def: "The degree to which an experiment's results can be attributed to the independent variable rather than confounds. Random assignment and control groups maximize internal validity. High internal validity supports causal conclusions." },
+    { term: "Internalizing disorders", def: "A broad category of disorders involving distress that is directed inward, including depression, anxiety, and related disorders. Characterized by negative affect, worry, and somatic symptoms. Contrasted with externalizing disorders." },
+    { term: "Khyâl cap", def: "A Cambodian cultural concept of distress characterized by wind-like attacks in the body causing palpitations, dizziness, and shortness of breath; often triggered by worrisome thoughts. Nearly 100% of khyâl cap attacks meet diagnostic criteria for panic disorder." },
+    { term: "Longitudinal design", def: "A research design in which the same individuals are followed and measured repeatedly over an extended period of time. Allows tracking of developmental changes and causal relationships; more expensive and time-consuming than cross-sectional designs." },
+    { term: "Meta-analysis", def: "A quantitative statistical method that combines the results of many individual studies on the same topic by converting findings into a common metric (effect size). Provides more reliable estimates of treatment effects than any single study." },
+    { term: "MMPI-3", def: "Minnesota Multiphasic Personality Inventory-3; an empirically derived self-report personality and psychopathology assessment with hundreds of items. One of the most widely researched and used clinical assessment tools; measures major clinical syndromes and personality traits." },
+    { term: "Neuropsychological tests", def: "Standardized tests that assess specific cognitive functions (memory, attention, language, executive function) linked to different brain regions. Used to identify cognitive deficits associated with brain damage or neurological conditions (e.g., Trail Making Test)." },
+    { term: "PET scan", def: "Positron Emission Tomography; a neuroimaging technique that measures metabolic activity in the brain by tracking radioactive tracers. Less common than fMRI in current research due to radiation exposure; can also image neurotransmitter receptor density." },
+    { term: "P-hacking", def: "The practice of conducting multiple statistical analyses and selectively reporting only those that produce statistically significant results (p < .05). A form of research misconduct that inflates false positive rates; one cause of the replication crisis in psychology." },
+    { term: "Placebo", def: "An inert substance or sham treatment given to the control group in a clinical trial that resembles the active treatment but lacks the specific active ingredient. Used to control for expectancy and nonspecific effects." },
+    { term: "Placebo effect", def: "Improvement in symptoms due to a patient's belief and expectation that a treatment will work, rather than the specific active component of the treatment. Can be substantial; double-blind designs control for this effect." },
+    { term: "Prevalence", def: "The proportion of a population that has a disorder at a given time (point prevalence) or over a defined period (lifetime prevalence). A key epidemiological measure; lifetime prevalence for any psychological disorder is approximately 50% in the US." },
+    { term: "Publication bias", def: "The tendency for studies with statistically significant results to be more likely to be published than those with null or negative results. Leads to an overestimate of treatment effects in the literature; addressed by pre-registration and meta-analyses." },
+    { term: "Random assignment", def: "The process of assigning participants to experimental and control conditions by chance (e.g., coin flip, random number). Ensures that groups are equivalent on known and unknown variables at the start of a study, allowing causal inference." },
+    { term: "RCTs", def: "Randomized controlled trials; experiments in which participants are randomly assigned to treatment or control conditions. The gold standard for establishing the efficacy of psychological and pharmacological treatments; required for a treatment to be considered an EST." },
+    { term: "Replication", def: "The process of repeating a study with a new sample to determine whether the original findings hold up. Essential for establishing the reliability of research findings; the replication crisis revealed many classic psychology findings do not replicate." },
+    { term: "RDoC", def: "Research Domain Criteria; an NIMH initiative that aims to build a new classification system based on psychological, neurobiological, and genetic dimensions of risk rather than DSM symptom categories. Focuses on fundamental domains: negative valence, positive valence, cognition, social processes, arousal." },
+    { term: "Shenjing shuairuo", def: "A Chinese cultural concept of distress (translated as 'neurasthenia') characterized by physical and mental fatigue, dizziness, headaches, and weakness attributed to weakness of the nervous system. Many but not all cases meet criteria for a DSM disorder." },
+    { term: "SPECT", def: "Single Photon Emission Computed Tomography; a neuroimaging technique similar to PET that measures blood flow and metabolic activity using radioactive tracers. Less commonly used in research than fMRI but available in clinical settings." },
+    { term: "Standardization", def: "In psychological testing, the process of developing uniform procedures for administering and scoring a test, and collecting normative data from a representative sample so individual scores can be compared to the population." },
+    { term: "Statistical significance", def: "A determination that an observed effect in a study is unlikely to have occurred by chance alone (typically p < .05, meaning less than 5% probability of a false positive). Does NOT indicate practical importance or clinical significance." },
+    { term: "Structured interview", def: "A diagnostic interview in which the clinician follows a predetermined set of questions in a fixed order, using specific decision rules to assign diagnoses. Increases reliability compared to unstructured interviews; examples include the SCID (Structured Clinical Interview for DSM)." },
+    { term: "Taijin kyofusho", def: "A Japanese cultural concept of distress characterized by fear of offending others through one's own appearance or behavior (e.g., body odor, blushing, eye contact). Overlaps with social anxiety disorder and body dysmorphic disorder but is other-focused rather than self-focused." },
+    { term: "Third-variable problem", def: "A confound in correlational research in which an unmeasured third variable causes both variables of interest to change together, producing a spurious correlation that might be mistaken for a causal relationship. Reason why correlation ≠ causation." },
+    { term: "tDCS / TMS", def: "Transcranial direct current stimulation (tDCS) and transcranial magnetic stimulation (TMS); non-invasive brain stimulation techniques used to assess brain-behavior relationships and as treatments. TMS is FDA-approved for treatment-resistant depression." },
+    { term: "Treatment outcome research", def: "Research that examines the effectiveness or efficacy of psychological or pharmacological treatments for psychological disorders. Includes RCTs (efficacy) and effectiveness studies; a key goal is dissemination of ESTs to real-world settings." },
+    { term: "Validity", def: "In assessment, the degree to which a test measures what it is intended to measure. In diagnosis, a valid diagnostic category should help predict course, causes, and treatment response. Subtypes include construct validity, predictive validity, and external validity." }
+  ]
+};
+
+let flippedCards = new Set();
+let viewedCount = 0;
+
+function createCard(item, chapter, index) {
+  const wrapper = document.createElement('div');
+  wrapper.className = `card-wrapper`;
+  wrapper.dataset.chapter = chapter;
+  wrapper.dataset.term = item.term.toLowerCase();
+  wrapper.style.animationDelay = `${index * 0.03}s`;
+
+  const chLabel = chapter === 'ch1' ? 'Chapter 1' : chapter === 'ch2' ? 'Chapter 2' : 'Chapter 3';
+
+  wrapper.innerHTML = `
+    <div class="card ${chapter}" id="card-${chapter}-${index}">
+      <div class="card-face card-front">
+        <div>
+          <span class="card-chapter-tag">${chLabel}</span>
+          <div class="card-term">${item.term}</div>
+        </div>
+        <div class="card-hint">Tap to reveal →</div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-def">${item.def}</div>
+      </div>
+    </div>
+  `;
+
+  wrapper.querySelector('.card').addEventListener('click', function() {
+    const id = this.id;
+    if (!flippedCards.has(id)) {
+      flippedCards.add(id);
+      viewedCount++;
+      document.getElementById('mastered-count').textContent = viewedCount;
+    }
+    this.classList.toggle('flipped');
+  });
+
+  return wrapper;
+}
+
+function buildCards() {
+  ['ch1','ch2','ch3'].forEach(ch => {
+    const grid = document.getElementById(`grid-${ch}`);
+    data[ch].forEach((item, i) => {
+      grid.appendChild(createCard(item, ch, i));
+    });
+  });
+}
+
+function filterCards(chapter) {
+  document.querySelectorAll('.card-wrapper').forEach(w => {
+    if (chapter === 'all' || w.dataset.chapter === chapter) {
+      w.classList.remove('hidden');
+    } else {
+      w.classList.add('hidden');
+    }
+  });
+  // Show/hide sections
+  ['ch1','ch2','ch3'].forEach(ch => {
+    const section = document.getElementById(`section-${ch}`);
+    if (chapter === 'all' || chapter === ch) {
+      section.style.display = '';
+    } else {
+      section.style.display = 'none';
+    }
+  });
+  updateCount();
+}
+
+function filterBySearch(query) {
+  const q = query.toLowerCase().trim();
+  let visible = 0;
+  document.querySelectorAll('.card-wrapper').forEach(w => {
+    const term = w.dataset.term;
+    if (!q || term.includes(q)) {
+      w.classList.remove('hidden');
+      visible++;
+    } else {
+      w.classList.add('hidden');
+    }
+  });
+  document.getElementById('no-results').style.display = visible === 0 ? 'block' : 'none';
+  updateCount();
+}
+
+function updateCount() {
+  const visible = document.querySelectorAll('.card-wrapper:not(.hidden)').length;
+  document.getElementById('card-count').textContent = `${visible} card${visible !== 1 ? 's' : ''}`;
+}
+
+function shuffleCards() {
+  ['ch1','ch2','ch3'].forEach(ch => {
+    const grid = document.getElementById(`grid-${ch}`);
+    const cards = Array.from(grid.children);
+    for (let i = cards.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      grid.appendChild(cards[j]);
+    }
+  });
+}
+
+// Filter buttons
+document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    // Reset search
+    document.getElementById('search').value = '';
+    filterCards(this.dataset.filter);
+  });
+});
+
+// Search
+document.getElementById('search').addEventListener('input', function() {
+  // Reset chapter filter
+  document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.remove('active'));
+  document.querySelector('[data-filter="all"]').classList.add('active');
+  filterCards('all');
+  filterBySearch(this.value);
+});
+
+buildCards();
+updateCount();
+</script>
+</body>
+</html>
